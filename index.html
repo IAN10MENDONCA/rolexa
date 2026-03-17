@@ -1,68 +1,455 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Rolexa</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rolexa — Apply smarter. Get hired faster.</title>
   <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121933;
+      --panel-2: #0f1530;
+      --text: #eef2ff;
+      --muted: #aab3d1;
+      --line: rgba(255,255,255,0.08);
+      --brand: #5b6cff;
+      --brand-2: #7c8aff;
+      --success: #8effc1;
+      --shadow: 0 20px 50px rgba(0,0,0,0.35);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial;
-      background: #0b0b0b;
-      color: white;
-      text-align: center;
-      padding: 20px;
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(91,108,255,0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(124,138,255,0.12), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
     }
-    textarea, input {
-      width: 80%;
-      margin: 10px;
-      padding: 10px;
-      border-radius: 8px;
-      border: none;
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
     }
-    button {
-      padding: 12px 20px;
-      background: #4f46e5;
-      color: white;
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--brand-2);
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      padding: 26px 0 30px;
+      align-items: center;
+    }
+
+    .hero-card, .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(91,108,255,0.14);
+      color: #c9d1ff;
+      font-size: 12px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(91,108,255,0.25);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 54px;
+      line-height: 1.02;
+      letter-spacing: -1.5px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
       border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
       cursor: pointer;
-      border-radius: 8px;
     }
-    .box {
-      margin-top: 20px;
-      padding: 20px;
-      background: #1f1f1f;
-      border-radius: 10px;
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: white;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      color: #d4daf4;
+      font-size: 14px;
+    }
+
+    .hero-points span::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .tool-card {
+      padding: 24px;
+    }
+
+    .tool-card h3 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 24px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #dce3ff;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: rgba(124,138,255,0.65);
+      box-shadow: 0 0 0 3px rgba(124,138,255,0.15);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .tool-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      white-space: pre-wrap;
+      display: none;
+    }
+
+    .section {
+      padding: 26px 0;
+    }
+
+    .section-title {
+      margin: 0 0 18px;
+      font-size: 32px;
+      letter-spacing: -0.8px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .feature {
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+    }
+
+    .feature h4 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .price {
+      padding: 24px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+    }
+
+    .price.featured {
+      background: linear-gradient(180deg, rgba(91,108,255,0.16), rgba(255,255,255,0.03));
+      border-color: rgba(124,138,255,0.35);
+    }
+
+    .price h4 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .amount {
+      font-size: 34px;
+      font-weight: 800;
+      margin: 8px 0 4px;
+    }
+
+    .price ul {
+      margin: 16px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .footer {
+      padding: 30px 0 60px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .pricing { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 38px; }
+      .hero-copy { padding: 24px; }
+      .tool-card { padding: 18px; }
+      .grid-2, .features { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-
 <body>
+  <div class="container">
+    <div class="nav">
+      <div class="logo">Role<span>xa</span></div>
+      <div>
+        <a href="#tool">Tool</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+    </div>
 
-<h1>Rolexa</h1>
-<p>Apply smarter. Get hired faster.</p>
+    <section class="hero">
+      <div class="hero-card hero-copy">
+        <div class="eyebrow">AI career copilot for UK job seekers</div>
+        <h1>Apply smarter.<br>Get hired faster.</h1>
+        <p class="sub">
+          Optimise your CV for ATS, generate tailored cover letters,
+          and prepare for interviews in one workflow.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#tool">Try Rolexa</a>
+          <a class="btn btn-secondary" href="#pricing">View pricing</a>
+        </div>
+        <div class="hero-points">
+          <span>ATS-friendly CV suggestions</span>
+          <span>Tailored cover letters</span>
+          <span>Interview question prep</span>
+        </div>
+      </div>
 
-<h3>Paste your CV</h3>
-<textarea rows="6"></textarea>
+      <div class="panel tool-card" id="tool">
+        <h3>Generate your results</h3>
+        <p class="muted">Paste your details below. Next we’ll connect this to OpenAI securely.</p>
 
-<h3>Paste Job Description</h3>
-<textarea rows="6"></textarea>
+        <div class="grid-2">
+          <div>
+            <label>Your name</label>
+            <input id="name" type="text" placeholder="Ian">
+          </div>
+          <div>
+            <label>Your email</label>
+            <input id="email" type="email" placeholder="you@example.com">
+          </div>
+        </div>
 
-<br>
-<button>Generate</button>
+        <div class="grid-2">
+          <div>
+            <label>Job title</label>
+            <input id="jobTitle" type="text" placeholder="Digital Marketing Executive">
+          </div>
+          <div>
+            <label>Company name</label>
+            <input id="companyName" type="text" placeholder="Example Ltd">
+          </div>
+        </div>
 
-<div class="box">
-<h3>What you’ll get:</h3>
-<p>✔ ATS score</p>
-<p>✔ CV improvements</p>
-<p>✔ Cover letter</p>
-<p>✔ Interview questions</p>
-</div>
+        <label>Paste your CV</label>
+        <textarea id="cvText" placeholder="Paste your CV here"></textarea>
 
-<div class="box">
-<h3>Pricing</h3>
-<p>Free — 2 uses/month</p>
-<p>Pro — £9.99/month</p>
-<p>Pro Annual — £69/year</p>
-</div>
+        <label>Paste the job description</label>
+        <textarea id="jobDescription" placeholder="Paste the job description here"></textarea>
 
+        <div class="tool-actions">
+          <button class="btn btn-primary" id="generateBtn" type="button">Generate with AI</button>
+          <span class="small">Free plan: 2 uses/month</span>
+        </div>
+
+        <div id="result" class="result"></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2 class="section-title">Everything in one place</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>ATS analysis</h4>
+          <p>Get a match score, missing keywords, and targeted improvements.</p>
+        </div>
+        <div class="feature">
+          <h4>CV rewrite</h4>
+          <p>Strengthen bullet points, summary, and structure for UK roles.</p>
+        </div>
+        <div class="feature">
+          <h4>Cover letters</h4>
+          <p>Generate tailored letters aligned to the role and company.</p>
+        </div>
+        <div class="feature">
+          <h4>Interview prep</h4>
+          <p>Get likely interview questions and concise preparation guidance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2 class="section-title">Simple pricing</h2>
+      <div class="pricing">
+        <div class="price">
+          <h4>Free</h4>
+          <div class="amount">£0</div>
+          <div class="muted">2 uses per month</div>
+          <ul>
+            <li>CV analysis</li>
+            <li>Cover letter generation</li>
+            <li>Interview questions</li>
+          </ul>
+        </div>
+        <div class="price featured">
+          <h4>Pro Monthly</h4>
+          <div class="amount">£9.99</div>
+          <div class="muted">per month</div>
+          <ul>
+            <li>Unlimited generations</li>
+            <li>Priority responses</li>
+            <li>Best for active job seekers</li>
+          </ul>
+        </div>
+        <div class="price">
+          <h4>Pro Annual</h4>
+          <div class="amount">£69</div>
+          <div class="muted">per year</div>
+          <ul>
+            <li>Everything in Pro</li>
+            <li>Lower effective monthly cost</li>
+            <li>Best value</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Rolexa helps users prepare applications. It should not invent experience or guarantee job outcomes.
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("generateBtn").addEventListener("click", async () => {
+      const result = document.getElementById("result");
+      result.style.display = "block";
+      result.textContent = "Next step: connect this site to a secure backend so OpenAI can run safely without exposing your API key.";
+    });
+  </script>
 </body>
 </html>
